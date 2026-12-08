@@ -1,0 +1,80 @@
+// Right side panel: the exercises I picked for today, with +/- sets
+
+function SessionPanel({ session, onChangeSets, onClear }) {
+  // Add up the totals
+  let totalKcal = 0;
+  let totalSets = 0;
+  let totalMins = 0;
+  session.forEach((item) => {
+    totalKcal += item.kcalPerSet * item.chosenSets;
+    totalSets += item.chosenSets;
+    totalMins += item.minsPerSet * item.chosenSets;
+  });
+
+  return (
+    <aside className="white-card side-panel">
+      <div className="d-flex justify-content-between align-items-center border-bottom pb-3">
+        <div>
+          <h2 className="h6 fw-bold mb-0">Today's Session</h2>
+          <small className="text-muted">Sets &amp; calorie builder</small>
+        </div>
+        {session.length > 0 && (
+          <button className="link-btn" onClick={onClear}>
+            Clear Session
+          </button>
+        )}
+      </div>
+
+      {/* 3 small totals */}
+      <div className="totals-strip row g-0 text-center my-3">
+        <div className="col">
+          <div className="tiny-label">Est. Burn</div>
+          <span className="mono fw-bold text-amber">{totalKcal}</span> <small className="text-muted">kcal</small>
+        </div>
+        <div className="col border-start border-end">
+          <div className="tiny-label">Volume</div>
+          <span className="mono fw-bold">{totalSets}</span> <small className="text-muted">sets</small>
+        </div>
+        <div className="col">
+          <div className="tiny-label">Duration</div>
+          <span className="mono fw-bold">{Math.round(totalMins)}</span> <small className="text-muted">min</small>
+        </div>
+      </div>
+
+      {/* List of exercises, or a message if empty */}
+      {session.length === 0 ? (
+        <div className="empty-box">
+          <p className="small fw-semibold mb-1">Your session is empty</p>
+          <p className="small text-muted mb-0">Click "+ Add to Session" on any exercise to start.</p>
+        </div>
+      ) : (
+        <div className="scroll-list">
+          {session.map((item) => (
+            <div className="list-item d-flex justify-content-between align-items-center" key={item.id}>
+              <div className="text-truncate me-2">
+                <div className="small fw-semibold text-truncate">{item.name}</div>
+                <div className="mono small text-amber">
+                  {item.kcalPerSet * item.chosenSets} kcal{" "}
+                  <span className="text-muted fw-normal">({item.kcalPerSet}/set)</span>
+                </div>
+              </div>
+              <div className="d-flex align-items-center gap-1 flex-shrink-0">
+                <button className="step-btn" onClick={() => onChangeSets(item.id, -1)}>
+                  −
+                </button>
+                <span className="mono small fw-bold text-center" style={{ width: "56px", whiteSpace: "nowrap" }}>
+                  {item.chosenSets} sets
+                </span>
+                <button className="step-btn" onClick={() => onChangeSets(item.id, 1)}>
+                  +
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </aside>
+  );
+}
+
+export default SessionPanel;

@@ -1,0 +1,388 @@
+/* ===== My colours (same as the mockup) ===== */
+:root {
+  --bg: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --teal: #0d9488;
+  --teal-dark: #0f766e;
+  --teal-light: #f0fdfa;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --red: #e11d48;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* numbers use a monospace font so they line up */
+.mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* text colour helpers */
+.text-teal { color: var(--teal-dark) !important; }
+.text-blue { color: var(--blue) !important; }
+.text-amber { color: var(--amber) !important; }
+.text-red { color: var(--red) !important; }
+
+/* Bootstrap's blue button, changed to my blue */
+.btn-primary {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.btn-teal {
+  background-color: var(--teal);
+  color: white;
+  font-weight: 600;
+}
+.btn-teal:hover {
+  background-color: var(--teal-dark);
+  color: white;
+}
+
+/* ===== Header ===== */
+.app-header {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--line);
+}
+
+.logo-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: var(--ink);
+  color: #2dd4bf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.brand-name {
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 1.1rem;
+}
+
+.tag-pill {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #f1f5f9;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+/* the grey box that holds the tab buttons */
+.tab-group {
+  display: flex;
+  gap: 4px;
+  background-color: #f1f5f9;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.tab-btn {
+  border: 1px solid transparent;
+  background: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+}
+
+.tab-btn.active {
+  background-color: white;
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== Summary cards ===== */
+.stat-card {
+  background-color: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 16px;
+  height: 100%;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.stat-number {
+  font-family: ui-monospace, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.stat-number.big {
+  font-size: 1.5rem;
+}
+
+.icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-box.amber { background-color: var(--amber-light); border: 1px solid #fde68a; }
+.icon-box.blue { background-color: var(--blue-light); border: 1px solid #bfdbfe; }
+
+.goal-btn {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid;
+}
+.goal-btn.teal { background-color: var(--teal-light); color: var(--teal-dark); border-color: #99f6e4; }
+.goal-btn.blue { background-color: var(--blue-light); color: #1d4ed8; border-color: #bfdbfe; }
+
+.status-badge {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.status-badge.teal { background-color: var(--teal-light); color: var(--teal-dark); border-color: #99f6e4; }
+.status-badge.red { background-color: #fff1f2; color: var(--red); border-color: #fecdd3; }
+
+.bar-teal {
+  background-color: var(--teal);
+}
+
+/* ===== Page titles ===== */
+.page-title {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.page-title h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.section-tag {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+}
+
+/* ===== Filter pills ===== */
+.filter-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: white;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+  border-color: #cbd5e1;
+}
+
+.filter-btn.active {
+  background-color: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+/* ===== Cards ===== */
+.white-card {
+  background-color: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.white-card:hover {
+  border-color: #cbd5e1;
+}
+
+.card-title-text {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.mini-badge {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.mini-badge.teal { background-color: var(--teal-light); color: var(--teal-dark); border: 1px solid #99f6e4; }
+.mini-badge.grey { background-color: #f1f5f9; color: var(--muted); }
+.mini-badge.amber { background-color: var(--amber-light); color: #b45309; border: 1px solid #fde68a; }
+.mini-badge.blue { background-color: var(--blue-light); color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+.tip-box {
+  margin: 12px 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.tip-label {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.added-btn {
+  background-color: var(--teal-light);
+  color: var(--teal-dark);
+  border: 1px solid #99f6e4;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.added-btn:hover {
+  background-color: #ccfbf1;
+  color: var(--teal-dark);
+}
+
+/* goal cards in the calculator */
+.goal-card {
+  border: 1px solid var(--line);
+  background-color: #f8fafc;
+  border-radius: 12px;
+  padding: 16px;
+  height: 100%;
+}
+.goal-card.selected-teal { border: 2px solid var(--teal); background-color: var(--teal-light); }
+.goal-card.selected-blue { border: 2px solid var(--blue); background-color: var(--blue-light); }
+
+/* ===== Side panels (session + meal log) ===== */
+.side-panel {
+  position: sticky;
+  top: 190px; /* stays below the sticky header when scrolling */
+}
+
+.totals-strip {
+  background-color: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 4px;
+}
+
+.tiny-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-list {
+  max-height: 380px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-item {
+  background-color: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.empty-box {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background-color: white;
+  font-weight: 700;
+}
+
+.step-btn:hover {
+  border-color: var(--teal);
+  color: var(--teal-dark);
+}
+
+.portion-btn {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background-color: white;
+  color: var(--muted);
+}
+
+.portion-btn.active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+
+.link-btn,
+.remove-btn {
+  border: none;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.link-btn:hover,
+.remove-btn:hover {
+  color: var(--red);
+}
+
+/* on small screens the panels shouldn't stick */
+@media (max-width: 991px) {
+  .side-panel {
+    position: static;
+  }
+}
