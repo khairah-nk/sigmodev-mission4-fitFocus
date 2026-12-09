@@ -1,9 +1,7 @@
-// All the exercises and meals shown in the app.
-// Each item is an object, and the lists are arrays.
-
 export const exercises = [
   {
     id: 1,
+    image: "images/bench-press.jpg",
     name: "Barbell Flat Bench Press",
     muscle: "Chest",
     equipment: "Barbell & Bench",
@@ -16,6 +14,7 @@ export const exercises = [
   },
   {
     id: 2,
+    image: "images/incline-dumbbell-press.jpg",
     name: "Incline Dumbbell Press",
     muscle: "Chest",
     equipment: "Dumbbells",
@@ -28,6 +27,7 @@ export const exercises = [
   },
   {
     id: 3,
+    image: "images/lat-pulldown.jpg",
     name: "Wide-Grip Lat Pulldown",
     muscle: "Back",
     equipment: "Cable / Machine",
@@ -40,6 +40,7 @@ export const exercises = [
   },
   {
     id: 4,
+    image: "images/dumbbell-row.jpg",
     name: "Chest-Supported Dumbbell Row",
     muscle: "Back",
     equipment: "Dumbbells",
@@ -52,6 +53,7 @@ export const exercises = [
   },
   {
     id: 5,
+    image: "images/goblet-squat.jpg",
     name: "Dumbbell Goblet Squat",
     muscle: "Legs",
     equipment: "Dumbbells",
@@ -64,6 +66,7 @@ export const exercises = [
   },
   {
     id: 6,
+    image: "images/romanian-deadlift.jpg",
     name: "Barbell Romanian Deadlift",
     muscle: "Legs",
     equipment: "Barbell & Bench",
@@ -76,6 +79,7 @@ export const exercises = [
   },
   {
     id: 7,
+    image: "images/lateral-raise.jpg",
     name: "Cable Lateral Raise",
     muscle: "Shoulders",
     equipment: "Cable / Machine",
@@ -88,6 +92,7 @@ export const exercises = [
   },
   {
     id: 8,
+    image: "images/overhead-press.jpg",
     name: "Seated Dumbbell Overhead Press",
     muscle: "Shoulders",
     equipment: "Dumbbells",
@@ -100,6 +105,7 @@ export const exercises = [
   },
   {
     id: 9,
+    image: "images/hanging-knee-raise.jpg",
     name: "Hanging Knee Raise",
     muscle: "Core",
     equipment: "Bodyweight",
@@ -112,6 +118,7 @@ export const exercises = [
   },
   {
     id: 10,
+    image: "images/plank.jpg",
     name: "Forearm Plank",
     muscle: "Core",
     equipment: "Bodyweight",
@@ -122,12 +129,53 @@ export const exercises = [
     minsPerSet: 2,
     tip: "Squeeze your glutes and legs and keep your body in one straight line.",
   },
+
+  {
+    id: 11,
+    image: "images/treadmill-intervals.jpg",
+    name: "Treadmill Intervals",
+    muscle: "Cardio",
+    equipment: "Treadmill",
+    level: "Beginner",
+    sets: 5,
+    reps: "2 min run + 1 min walk",
+    kcalPerSet: 30,
+    minsPerSet: 3,
+    tip: "Run at a pace where you can still say a few words, then walk to get your breath back.",
+  },
+  {
+    id: 12,
+    image: "images/jump-rope.jpg",
+    name: "Jump Rope",
+    muscle: "Cardio",
+    equipment: "Jump Rope",
+    level: "Intermediate",
+    sets: 5,
+    reps: "1 min",
+    kcalPerSet: 13,
+    minsPerSet: 1.5,
+    tip: "Stay on the balls of your feet, keep the jumps small and turn the rope with your wrists.",
+  },
+  {
+    id: 13,
+    image: "images/rowing-machine.jpg",
+    name: "Rowing Machine",
+    muscle: "Cardio",
+    equipment: "Rowing Machine",
+    level: "Beginner",
+    sets: 4,
+    reps: "500 m",
+    kcalPerSet: 35,
+    minsPerSet: 3,
+    tip: "Push with your legs first, then lean back, then pull with your arms. Do it in reverse on the way back.",
+  },
 ];
 
 export const meals = [
   {
     id: 101,
     name: "Grilled Ayam Percik & Brown Rice",
+    image: "images/ayam-percik.jpg",
     cuisine: "Malay",
     tags: ["Malay", "High-Protein"],
     kcal: 510,
@@ -139,6 +187,7 @@ export const meals = [
   {
     id: 102,
     name: "Ikan Bakar & Ulam Platter",
+    image: "images/ikan-bakar.jpg",
     cuisine: "Malay",
     tags: ["Malay", "Light & Healthy", "High-Protein"],
     kcal: 410,
@@ -150,6 +199,7 @@ export const meals = [
   {
     id: 103,
     name: "Nasi Lemak Ayam Rendang",
+    image: "images/nasi-lemak.jpg",
     cuisine: "Malay",
     tags: ["Malay"],
     kcal: 680,
@@ -161,6 +211,7 @@ export const meals = [
   {
     id: 104,
     name: "Soto Ayam with Nasi Impit",
+    image: "images/soto-ayam.jpg",
     cuisine: "Malay",
     tags: ["Malay", "Light & Healthy"],
     kcal: 380,
@@ -172,6 +223,7 @@ export const meals = [
   {
     id: 105,
     name: "Baked Salmon & Asparagus",
+    image: "images/baked-salmon.jpg",
     cuisine: "Western",
     tags: ["Western", "High-Protein"],
     kcal: 490,
@@ -183,6 +235,7 @@ export const meals = [
   {
     id: 106,
     name: "Grilled Chicken Caesar Bowl",
+    image: "images/caesar-bowl.jpg",
     cuisine: "Western",
     tags: ["Western", "High-Protein", "Light & Healthy"],
     kcal: 430,
@@ -194,6 +247,7 @@ export const meals = [
   {
     id: 107,
     name: "Sirloin Steak & Sweet Potato",
+    image: "images/sirloin-steak.jpg",
     cuisine: "Western",
     tags: ["Western", "High-Protein"],
     kcal: 560,
@@ -205,6 +259,7 @@ export const meals = [
   {
     id: 108,
     name: "Greek Yogurt Berry Parfait",
+    image: "images/yogurt-parfait.jpg",
     cuisine: "Western",
     tags: ["Western", "Light & Healthy"],
     kcal: 260,
@@ -215,7 +270,15 @@ export const meals = [
   },
 ];
 
-// Lists used for the filter buttons
-export const muscleGroups = ["All", "Chest", "Back", "Legs", "Shoulders", "Core"];
-export const equipmentTypes = ["All", "Barbell & Bench", "Dumbbells", "Cable / Machine", "Bodyweight"];
+export const muscleGroups = ["All", "Chest", "Back", "Legs", "Shoulders", "Core", "Cardio"];
+
+export const muscleIcons = {
+  All: "🏋️",
+  Chest: "💪",
+  Back: "🧗",
+  Legs: "🦵",
+  Shoulders: "🤸",
+  Core: "🎯",
+  Cardio: "🏃",
+};
 export const mealFilters = ["All", "Malay", "Western", "High-Protein", "Light & Healthy"];

@@ -1,61 +1,53 @@
-// The 4 summary cards under the header.
-// Calories left = target + calories burned - calories eaten
-
 function SummaryBar({ target, goal, onToggleGoal, burned, eaten, protein }) {
   const allowed = target + burned;
   const left = allowed - eaten;
   const overTarget = left < 0;
 
-  // how much of today's allowance is used, max 100%
   let percent = Math.round((eaten / allowed) * 100);
   if (percent > 100) percent = 100;
 
   return (
-    <div className="row g-3 pb-3 pt-3 border-top">
-      {/* Card 1: daily target */}
+    <div className="row g-3 g-lg-4">
       <div className="col-sm-6 col-lg-3">
-        <div className="stat-card d-flex justify-content-between align-items-center">
+        <div className="stat-card stat-hero d-flex justify-content-between align-items-center">
           <div>
             <div className="stat-label">Daily Calorie Target</div>
-            <span className="stat-number">{target.toLocaleString()}</span> <small className="text-muted">kcal</small>
+            <span className="stat-number">{target.toLocaleString()}</span> <small className="stat-unit">kcal</small>
           </div>
           <button
-            className={goal === "Fat Loss" ? "goal-btn teal" : "goal-btn blue"}
+            className="goal-btn"
             onClick={onToggleGoal}
             title="Click to switch goal"
+            aria-label={`Goal: ${goal}. Click to switch goal`}
           >
-            {goal}
+            ⇄ {goal}
           </button>
         </div>
       </div>
 
-      {/* Card 2: burned */}
       <div className="col-sm-6 col-lg-3">
-        <div className="stat-card d-flex justify-content-between align-items-center">
+        <div className="stat-card accent-amber d-flex justify-content-between align-items-center">
           <div>
             <div className="stat-label">Workout Burn</div>
-            <span className="stat-number text-amber">{burned}</span> <small className="text-muted">kcal active</small>
+            <span className="stat-number text-amber">{burned}</span> <small className="stat-unit">kcal active</small>
           </div>
           <div className="icon-box amber">🔥</div>
         </div>
       </div>
 
-      {/* Card 3: eaten */}
       <div className="col-sm-6 col-lg-3">
-        <div className="stat-card d-flex justify-content-between align-items-center">
+        <div className="stat-card accent-neutral d-flex justify-content-between align-items-center">
           <div>
             <div className="stat-label">Food Consumed</div>
-            <span className="stat-number">{eaten.toLocaleString()}</span> <small className="text-muted">kcal</small>
-            <span className="text-muted mx-2">|</span>
-            <span className="mono small fw-semibold text-blue">{protein}g PRO</span>
+            <span className="stat-number">{eaten.toLocaleString()}</span> <small className="stat-unit">kcal</small>
+            <div className="protein-chip">{protein}g protein</div>
           </div>
-          <div className="icon-box blue">📊</div>
+          <div className="icon-box neutral">📊</div>
         </div>
       </div>
 
-      {/* Card 4: remaining + progress bar */}
       <div className="col-sm-6 col-lg-3">
-        <div className="stat-card">
+        <div className={overTarget ? "stat-card accent-red" : "stat-card accent-teal"}>
           <div className="d-flex justify-content-between align-items-center">
             <div className="stat-label">Net Remaining</div>
             <span className={overTarget ? "status-badge red" : "status-badge teal"}>
@@ -67,13 +59,13 @@ function SummaryBar({ target, goal, onToggleGoal, burned, eaten, protein }) {
               <span className={overTarget ? "stat-number text-red" : "stat-number text-teal"}>
                 {left.toLocaleString()}
               </span>{" "}
-              <small className="text-muted">kcal left</small>
+              <small className="stat-unit">kcal left</small>
             </div>
             <small className="mono text-muted">{percent}%</small>
           </div>
-          <div className="progress mt-1" style={{ height: "6px" }}>
+          <div className="glow-track">
             <div
-              className={overTarget ? "progress-bar bg-danger" : "progress-bar bar-teal"}
+              className={overTarget ? "glow-bar red" : "glow-bar"}
               style={{ width: percent + "%" }}
             ></div>
           </div>

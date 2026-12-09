@@ -1,5 +1,34 @@
-// Form for weight / height / age / gender / activity,
-// plus two cards: Maintenance and Fat Loss. Click one to make it the goal.
+function NumberField({ id, label, unit, value, setValue, min, max }) {
+  const outOfRange = value < min || value > max;
+
+  return (
+    <div className="col-6 col-md-3">
+      <label htmlFor={id} className="form-label small text-muted mb-1">
+        {label}
+      </label>
+      <div className="input-group">
+        <input
+          id={id}
+          type="number"
+          inputMode="decimal"
+          min={min}
+          max={max}
+          className={outOfRange ? "form-control mono is-invalid" : "form-control mono"}
+          value={value}
+          onChange={(e) => setValue(Number(e.target.value))}
+          aria-invalid={outOfRange}
+          aria-describedby={outOfRange ? id + "-hint" : undefined}
+        />
+        <span className="input-group-text unit">{unit}</span>
+      </div>
+      {outOfRange && (
+        <div id={id + "-hint"} className="field-hint">
+          Enter {min}–{max}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function CalorieCalculator({
   weight, setWeight,
@@ -11,96 +40,57 @@ function CalorieCalculator({
   maintenance, fatLoss,
 }) {
   return (
-    <div className="white-card p-4 mb-5">
-      <div className="row g-4 align-items-center">
-        {/* Left: inputs */}
-        <div className="col-lg-7">
-          <div className="d-flex justify-content-between mb-2">
-            <h2 className="small fw-bold text-uppercase mb-0">Body Details</h2>
-            <small className="mono text-muted">Mifflin-St Jeor Formula</small>
-          </div>
+    <div className="white-card about-strip">
+      <div className="d-sm-flex align-items-baseline gap-2 mb-3">
+        <h2 className="about-heading mb-0">About you</h2>
+        <small className="text-muted">Your details set your daily calorie target.</small>
+      </div>
 
-          <div className="row g-2">
-            <div className="col-6 col-sm-3">
-              <label className="form-label small text-muted mb-1">Weight (kg)</label>
-              <input
-                type="number"
-                className="form-control mono"
-                value={weight}
-                onChange={(e) => setWeight(Number(e.target.value))}
-              />
-            </div>
-            <div className="col-6 col-sm-3">
-              <label className="form-label small text-muted mb-1">Height (cm)</label>
-              <input
-                type="number"
-                className="form-control mono"
-                value={height}
-                onChange={(e) => setHeight(Number(e.target.value))}
-              />
-            </div>
-            <div className="col-6 col-sm-3">
-              <label className="form-label small text-muted mb-1">Age (yrs)</label>
-              <input
-                type="number"
-                className="form-control mono"
-                value={age}
-                onChange={(e) => setAge(Number(e.target.value))}
-              />
-            </div>
-            <div className="col-6 col-sm-3">
-              <label className="form-label small text-muted mb-1">Gender</label>
-              <select className="form-select" value={gender} onChange={(e) => setGender(e.target.value)}>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-              </select>
-            </div>
-          </div>
+      <div className="row g-3">
+        <NumberField id="weight" label="Weight" unit="kg" value={weight} setValue={setWeight} min={30} max={250} />
+        <NumberField id="height" label="Height" unit="cm" value={height} setValue={setHeight} min={120} max={230} />
+        <NumberField id="age" label="Age" unit="yrs" value={age} setValue={setAge} min={15} max={100} />
+        <div className="col-6 col-md-3">
+          <label htmlFor="gender" className="form-label small text-muted mb-1">Gender</label>
+          <select id="gender" className="form-select" value={gender} onChange={(e) => setGender(e.target.value)}>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+      </div>
 
-          <label className="form-label small text-muted mb-1 mt-3">Activity Level</label>
+      <div className="row g-3 mt-0">
+        <div className="col-md-6">
+          <label htmlFor="activity" className="form-label small text-muted mb-1">How active are you?</label>
           <select
+            id="activity"
             className="form-select"
             value={activity}
             onChange={(e) => setActivity(Number(e.target.value))}
           >
-            <option value={1.2}>Sedentary - desk work, little exercise (1.2×)</option>
-            <option value={1.375}>Light - 1-3 workouts a week (1.375×)</option>
-            <option value={1.55}>Moderate - 3-5 workouts a week (1.55×)</option>
-            <option value={1.725}>Active - 6-7 workouts a week (1.725×)</option>
+            <option value={1.2}>Sedentary: desk work, little exercise</option>
+            <option value={1.375}>Light: 1-3 workouts a week</option>
+            <option value={1.55}>Moderate: 3-5 workouts a week</option>
+            <option value={1.725}>Active: 6-7 workouts a week</option>
           </select>
         </div>
-
-        {/* Right: result cards */}
-        <div className="col-lg-5">
-          <div className="row g-3">
-            <div className="col-sm-6">
-              <div className={goal === "Maintenance" ? "goal-card selected-blue" : "goal-card"}>
-                <div className="stat-label">Maintenance</div>
-                <span className="stat-number big">{maintenance.toLocaleString()}</span>{" "}
-                <small className="text-muted">kcal/day</small>
-                <p className="small text-muted mt-2">Calories to keep your weight the same.</p>
-                <button
-                  className={goal === "Maintenance" ? "btn btn-primary btn-sm w-100" : "btn btn-light border btn-sm w-100"}
-                  onClick={() => setGoal("Maintenance")}
-                >
-                  {goal === "Maintenance" ? "Active Goal" : "Set as Goal"}
-                </button>
-              </div>
-            </div>
-            <div className="col-sm-6">
-              <div className={goal === "Fat Loss" ? "goal-card selected-teal" : "goal-card"}>
-                <div className="stat-label text-teal">Fat Loss (−450)</div>
-                <span className="stat-number big text-teal">{fatLoss.toLocaleString()}</span>{" "}
-                <small className="text-muted">kcal/day</small>
-                <p className="small text-muted mt-2">Small deficit, about 0.4 kg loss per week.</p>
-                <button
-                  className={goal === "Fat Loss" ? "btn btn-teal btn-sm w-100" : "btn btn-light border btn-sm w-100"}
-                  onClick={() => setGoal("Fat Loss")}
-                >
-                  {goal === "Fat Loss" ? "Active Goal" : "Set as Goal"}
-                </button>
-              </div>
-            </div>
+        <div className="col-md-6">
+          <div className="form-label small text-muted mb-1" id="goal-label">Your goal</div>
+          <div className="goal-toggle" role="group" aria-labelledby="goal-label">
+            <button
+              className={goal === "Fat Loss" ? "goal-option active" : "goal-option"}
+              onClick={() => setGoal("Fat Loss")}
+              aria-pressed={goal === "Fat Loss"}
+            >
+              Fat Loss <span className="mono">{fatLoss.toLocaleString()}</span>
+            </button>
+            <button
+              className={goal === "Maintenance" ? "goal-option active" : "goal-option"}
+              onClick={() => setGoal("Maintenance")}
+              aria-pressed={goal === "Maintenance"}
+            >
+              Maintenance <span className="mono">{maintenance.toLocaleString()}</span>
+            </button>
           </div>
         </div>
       </div>

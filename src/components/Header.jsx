@@ -1,34 +1,15 @@
-// Top bar: logo, the two tab buttons and a reset button
+import Logo from "./Logo.jsx";
 
-function Header({ tab, setTab, onReset }) {
+function Header() {
   return (
-    <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
-      {/* Logo */}
+    <div className="top-nav">
       <div className="d-flex align-items-center gap-2">
-        <div className="logo-box">〰</div>
-        <span className="brand-name">FITFOCUS</span>
-        <span className="tag-pill d-none d-sm-inline">EXERCISE &amp; MEAL TRACKER</span>
+        <Logo size={40} />
+        <div>
+          <div className="wordmark">rep &amp; plate</div>
+          <div className="wordmark-sub d-none d-sm-block">exercise &amp; meal tracker</div>
+        </div>
       </div>
-
-      {/* Tabs */}
-      <nav className="tab-group">
-        <button
-          className={tab === "workouts" ? "tab-btn active" : "tab-btn"}
-          onClick={() => setTab("workouts")}
-        >
-          🏋️ Workouts
-        </button>
-        <button
-          className={tab === "nutrition" ? "tab-btn active" : "tab-btn"}
-          onClick={() => setTab("nutrition")}
-        >
-          🍽️ Nutrition &amp; Calories
-        </button>
-      </nav>
-
-      <button className="btn btn-sm btn-outline-secondary" onClick={onReset}>
-        ↺ Reset Demo
-      </button>
     </div>
   );
 }

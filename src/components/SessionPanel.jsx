@@ -1,7 +1,4 @@
-// Right side panel: the exercises I picked for today, with +/- sets
-
-function SessionPanel({ session, onChangeSets, onClear }) {
-  // Add up the totals
+function SessionPanel({ session, onChangeSets, onRemove, onClear }) {
   let totalKcal = 0;
   let totalSets = 0;
   let totalMins = 0;
@@ -25,7 +22,6 @@ function SessionPanel({ session, onChangeSets, onClear }) {
         )}
       </div>
 
-      {/* 3 small totals */}
       <div className="totals-strip row g-0 text-center my-3">
         <div className="col">
           <div className="tiny-label">Est. Burn</div>
@@ -41,33 +37,51 @@ function SessionPanel({ session, onChangeSets, onClear }) {
         </div>
       </div>
 
-      {/* List of exercises, or a message if empty */}
       {session.length === 0 ? (
         <div className="empty-box">
           <p className="small fw-semibold mb-1">Your session is empty</p>
-          <p className="small text-muted mb-0">Click "+ Add to Session" on any exercise to start.</p>
+          <p className="small text-muted mb-0">Tap "+ Add to Session" on any exercise to start.</p>
         </div>
       ) : (
         <div className="scroll-list">
           {session.map((item) => (
-            <div className="list-item d-flex justify-content-between align-items-center" key={item.id}>
-              <div className="text-truncate me-2">
-                <div className="small fw-semibold text-truncate">{item.name}</div>
-                <div className="mono small text-amber">
+            <div className="list-item" key={item.id}>
+              <div className="d-flex justify-content-between align-items-start">
+                <div className="small fw-semibold text-truncate me-2">{item.name}</div>
+                <button
+                  className="remove-btn"
+                  onClick={() => onRemove(item)}
+                  title="Remove exercise"
+                  aria-label={`Remove ${item.name}`}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="d-flex justify-content-between align-items-center">
+                <div className="mono small text-amber text-truncate me-2">
                   {item.kcalPerSet * item.chosenSets} kcal{" "}
                   <span className="text-muted fw-normal">({item.kcalPerSet}/set)</span>
                 </div>
-              </div>
-              <div className="d-flex align-items-center gap-1 flex-shrink-0">
-                <button className="step-btn" onClick={() => onChangeSets(item.id, -1)}>
-                  −
-                </button>
-                <span className="mono small fw-bold text-center" style={{ width: "56px", whiteSpace: "nowrap" }}>
-                  {item.chosenSets} sets
-                </span>
-                <button className="step-btn" onClick={() => onChangeSets(item.id, 1)}>
-                  +
-                </button>
+                <div className="d-flex align-items-center gap-1 flex-shrink-0">
+                  <button
+                    className="step-btn"
+                    onClick={() => onChangeSets(item, -1)}
+                    aria-label={`One set less of ${item.name}`}
+                  >
+                    −
+                  </button>
+                  <span className="mono small fw-bold text-center" style={{ width: "56px", whiteSpace: "nowrap" }}>
+                    {item.chosenSets} sets
+                  </span>
+                  <button
+                    className="step-btn"
+                    onClick={() => onChangeSets(item, 1)}
+                    aria-label={`One set more of ${item.name}`}
+                  >
+                    +
+                  </button>
+                </div>
               </div>
             </div>
           ))}
